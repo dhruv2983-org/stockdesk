@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+asyncpg
+redis
+httpx
+pyyaml
+pydantic
+pytest

@@ -1,0 +1,35 @@
+app:
+  env: dev
+  host: 127.0.0.1
+  port: 8000
+  cors_origins: ["http://localhost:8000", "http://127.0.0.1:8000"]
+  web_api_base: /api          # where the web UI finds the API (change when split)
+  post_login_url: /           # where the API sends the browser after login
+
+session:
+  cookie_name: sd_session
+  secure: false               # true behind https
+
+trading:
+  mode: paper                 # paper = simulated fills; live = REAL orders at the broker
+  max_order_value: 50000      # INR cap per order (both modes)
+  max_order_qty: 500
+
+database:
+  host: localhost
+  port: 5432
+  name: stockdesk
+  user: CHANGE_ME
+  password: CHANGE_ME
+
+redis:
+  url: redis://localhost:6379/1
+  prefix: "stockdesk:"
+
+auth:                         # one block per login provider; only configured ones are offered
+  upstox:
+    client_id: ""             # API key from the Upstox developer app
+    client_secret: ""
+    redirect_uri: http://localhost:8000/api/auth/upstox/callback   # must match the Upstox app
+    base_url: https://api.upstox.com
+    order_base_url: https://api-hft.upstox.com
